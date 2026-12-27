@@ -1,55 +1,106 @@
-# Krikbuzz Live
+# 🏏 Krikbuzz Live
 
-Krikbuzz Live is a demo cricket match centre with a React/Vite frontend and a Node HTTP + WebSocket backend. The match simulator generates persisted demo deliveries; this is not an official cricket data provider.
+**A Real-Time Cricket Match Centre Powered by AI**
 
-## Requirements
-- Node.js 20+ (recommended)
+Krikbuzz Live is an interactive cricket match centre designed to bring live cricket updates, match insights, and fan engagement into one place. It combines real-time score updates, ball-by-ball commentary, match predictions, and AI-powered insights for an engaging cricket experience.
+
+## ✨ Features
+
+- **Live Scoreboard** – Track match scores, wickets, and overs in real time.
+- **Ball-by-Ball Updates** – Follow every delivery with detailed match information.
+- **Live Commentary** – Read match commentary and listen through voice commentary.
+- **Interactive Scorecard** – View batting, bowling, and match statistics.
+- **Match Predictions** – Make predictions and compete with other users.
+- **Leaderboard** – Track prediction scores and rankings.
+- **Live Chat** – Interact with other cricket fans during matches.
+- **AI Match Insights** – Ask questions about the match and get AI-powered responses.
+- **Responsive UI** – Enjoy a clean and interactive experience across devices.
+
+## 🛠️ Tech Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Node.js
+- WebSocket
+- AI-powered match insights
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
 - npm
+- Git
 
-## Install and run
+### Installation
 
-```powershell
-npm.cmd install
+Clone the repository:
+
+```bash
+git clone https://github.com/TanishaBansal101/Krikbuzz_live.git
 ```
 
-Run the backend in Terminal 1:
+Navigate to the project directory:
 
-```powershell
-npm.cmd run server
+```bash
+cd Krikbuzz_live
 ```
 
-Run the frontend in Terminal 2:
+Install dependencies:
 
-```powershell
-npm.cmd run dev
+```bash
+npm install
 ```
 
-Open `http://localhost:3000`. The API and WebSocket service runs on `http://localhost:8787`.
+### Run the Frontend
 
-## Accounts and admin
-- Register a fan account from the Sign in / Join buttons.
-- Admin role is assigned only when the registering email matches `ADMIN_EMAIL` at server startup. Set it in your environment before registering the admin account.
-- Example PowerShell setup (current terminal only):
-
-```powershell
-$env:ADMIN_EMAIL="admin@example.com"
-$env:AUTH_SECRET="use-a-long-random-secret"
-npm.cmd run server
+```bash
+npm run dev
 ```
 
-Then register with that email. The admin UI has demo ball and pause/resume controls. Never use the default auth secret for public deployment.
+### Run the Backend
 
-## Implemented backend features
-- Local API registration/login with signed expiring bearer tokens
-- Persistent JSON demo match, deliveries, predictions and chat
-- Demo delivery simulator every 3 seconds while match status is live
-- Score calculation from full stored innings; wides/no-balls do not count as legal balls
-- WebSocket delivery replay by sequence and live ball/chat/prediction/status events
-- One prediction per user per over, server-side lock and over-result points
-- Chat size validation, 5-second user rate limit and basic prohibited-phrase moderation
-- Server-side admin guard for simulation and match status controls
-- Ask Match answers from stored match facts only
+Open another terminal and run:
 
-## Notes
-- The local JSON file is `server/data.json` and is created on first server start.
-- This is a challenge/demo implementation. For production use, replace JSON persistence with a transactional database, use a stronger password hashing implementation, add proper moderation/provider integration, configure HTTPS and secrets, and connect an official scoring feed if official live data is required.
+```bash
+npm run server
+```
+
+The frontend and backend run separately. Use the local URLs displayed in your terminal.
+
+## 📁 Project Structure
+
+```text
+Krikbuzz-Live/
+├── src/
+│   ├── lib/
+│   ├── routes/
+│   └── components/
+├── server/
+├── public/
+├── README.md
+├── ARCHITECTURE.md
+└── package.json
+```
+
+## 🔒 Environment Variables
+
+If your project uses external AI services or APIs, configure the required environment variables in a local `.env` file.
+
+Never commit API keys, secrets, or credentials to a public repository.
+
+## 🎯 Project Goal
+
+To create an engaging, real-time cricket experience that combines match tracking, fan interaction, predictions, and AI-driven commentary in a single platform.
+
+## 👩‍💻 Author
+
+**Tanisha Bansal**
+
+GitHub: [TanishaBansal101](https://github.com/TanishaBansal101)
+
+---
+
+*Built as an interactive real-time cricket project.*
